@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>EduAlerta - Institución</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/institucion.css">
+</head>
+<body>
+  <script>
+    // Verificar sesión
+    if (!localStorage.getItem('edualerta_user_data')) {
+      window.location.href = 'index.html';
+    }
+  </script>
+
+  <!-- BOTÓN MENÚ HAMBURGUESA -->
+  <button class="menu-btn" id="menu-btn" aria-label="Abrir menú" title="Menú" onclick="toggleMenu()">
+    <i class="fas fa-bars"></i>
+  </button>
+
+  <!-- MENÚ LATERAL -->
+  <div class="sidebar" id="sidebar">
+    <a href="home.html" onclick="closeSidebar()"><i class="fas fa-home"></i> Volver al inicio</a>
+    <a href="agregaraviso.html" id="addNoticeItem"><i class="fas fa-plus"></i> Agregar aviso</a>
+    <a href="profile.html"><i class="fas fa-user-circle"></i> Mi perfil</a>
+    <a href="configuracion.html"><i class="fas fa-cog"></i> Configuración</a>
+    <a href="aulas.html"><i class="fas fa-chalkboard-teacher"></i> Aulas</a>
+    <a href="master.html"><i class="fas fa-file-alt"></i> Master</a>
+    <a href="institucion.html"><i class="fas fa-school"></i> Institución</a>
+    <a href="destacados.html"><i class="fas fa-star"></i> Destacados</a>
+  </div>
+
+  <div id="institucion-page">
+    <div class="header">
+      <div class="title">EduAlerta</div>
+      <img src="../assets/bocina.png" alt="EA">
+      <button class="logout-btn" onclick="cerrarSesion()">Cerrar sesión</button>
+    </div>
+
+    <div class="content-wrap">
+      <h2 style="text-align:center; color:#151669; margin-top:22px;">Anuncios Institucionales</h2>
+      <div class="cards-container" id="institucion-list" style="margin-top:14px;"></div>
+      <p id="institucion-empty" style="text-align:center; color:#666; margin-top:18px;"></p>
+    </div>
+  </div>
+
+  <!-- ⭐ MODAL PARA VER ANUNCIO COMPLETO -->
+  <div class="modal-overlay" id="notice-modal" onclick="closeModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()">
+        <i class="fas fa-times"></i>
+      </button>
+      <h2 id="modal-title" style="color:#151669; margin:0 0 12px 0;">Título</h2>
+      <hr style="margin:12px 0; border:none; border-top:2px solid #ddd;">
+      <p id="modal-content" style="color:#333; line-height:1.6; white-space:pre-wrap;">Contenido...</p>
+    </div>
+  </div>
+
+  <script src="../js/institucion.js"></script>
+  
+  <!-- Script adicional para el menú -->
+  <script>
+    // Control del sidebar
+    function toggleMenu() {
+      const sidebar = document.getElementById('sidebar');
+      if (sidebar) {
+        sidebar.classList.toggle('active');
+      }
+    }
+
+    function closeSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      if (sidebar) {
+        sidebar.classList.remove('active');
+      }
+    }
+
+    // Verificar rol para mostrar/ocultar "Agregar aviso"
+    window.addEventListener('DOMContentLoaded', function() {
+      const userData = JSON.parse(localStorage.getItem('edualerta_user_data') || '{}');
+      const addItem = document.getElementById('addNoticeItem');
+      
+      if (addItem && userData.role !== 'Personal de la Institución') {
+        addItem.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>

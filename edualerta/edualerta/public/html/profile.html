@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>EduAlerta - Mi Perfil</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/profile.css">
+</head>
+<body>
+  <script>
+    // Verificar sesión
+    if (!localStorage.getItem('edualerta_user_data')) {
+      window.location.href = 'index.html';
+    }
+  </script>
+
+  <!-- BOTÓN MENÚ HAMBURGUESA -->
+  <button class="menu-btn" id="menu-btn" aria-label="Abrir menú" title="Menú" onclick="toggleMenu()">
+    <i class="fas fa-bars"></i>
+  </button>
+
+  <!-- MENÚ LATERAL -->
+  <div class="sidebar" id="sidebar">
+    <a href="home.html" onclick="closeSidebar()"><i class="fas fa-home"></i> Volver al inicio</a>
+   <a href="agregaraviso.html" id="addNoticeItem"><i class="fas fa-plus"></i> Agregar aviso</a>
+    <a href="profile.html"><i class="fas fa-user-circle"></i> Mi perfil</a>
+    <a href="configuracion.html"><i class="fas fa-cog"></i> Configuración</a>
+    <a href="aulas.html"><i class="fas fa-chalkboard-teacher"></i> Aulas</a>
+    <a href="master.html"><i class="fas fa-file-alt"></i> Master2000</a>
+    <a href="institucion.html"><i class="fas fa-school"></i> Institución</a>
+    <a href="destacados.html"><i class="fas fa-star"></i> Destacados</a>
+  </div>
+
+  <div class="profile-section" id="profile-section">
+    <div class="header">
+      <div class="title">EduAlerta</div>
+      <img src="../assets/bocina.png" alt="EA">
+      <button class="logout-btn" onclick="cerrarSesion()">Cerrar sesión</button>
+    </div>
+
+    <img src="https://i.ibb.co/Z1BC8Vbk/perfil.png" alt="Avatar" style="width: 500px;border-radius:50%;margin-top:50px;">
+    <h2>Mi perfil</h2>
+    <div class="profile-info" id="profile-info">
+      Información personal:<br>
+      correo@iesanjuanboscocampovaldes.edu.co<br>
+      Nombre de usuario<br>
+      Ocupación<br>
+      Grado: 11-A
+    </div>
+  </div>
+
+  <script src="../js/profile.js"></script>
+  
+  <!-- Script adicional para el menú -->
+  <script>
+    // Control del sidebar
+    function toggleMenu() {
+      const sidebar = document.getElementById('sidebar');
+      if (sidebar) {
+        sidebar.classList.toggle('active');
+      }
+    }
+
+    function closeSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      if (sidebar) {
+        sidebar.classList.remove('active');
+      }
+    }
+
+    // Verificar rol para mostrar/ocultar "Agregar aviso"
+    window.addEventListener('DOMContentLoaded', function() {
+      const userData = JSON.parse(localStorage.getItem('edualerta_user_data') || '{}');
+      const addItem = document.getElementById('addNoticeItem');
+      
+      if (addItem && userData.role !== 'Personal de la Institución') {
+        addItem.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>EduAlerta - Inicio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <script>
+    // Verificar sesión
+    if (!localStorage.getItem('edualerta_user_data')) {
+      window.location.href = 'index.html';
+    }
+  </script>
+
+  <!-- BOTÓN MENÚ HAMBURGUESA -->
+  <button class="menu-btn" id="menu-btn" aria-label="Abrir menú" title="Menú" onclick="toggleMenu()">
+    <i class="fas fa-bars"></i>
+  </button>
+
+  <!-- MENÚ LATERAL -->
+  <div class="sidebar" id="sidebar">
+    <a href="home.html" onclick="closeSidebar()"><i class="fas fa-home"></i> Volver al inicio</a>
+    <a href="agregaraviso.html" id="addNoticeItem" class="menu-item-conditional"><i class="fas fa-plus"></i> Agregar aviso</a>
+    <a href="profile.html"><i class="fas fa-user-circle"></i> Mi perfil</a>
+    <a href="configuracion.html"><i class="fas fa-cog"></i> Configuración</a>
+    <a href="aulas.html"><i class="fas fa-chalkboard-teacher"></i> Aulas</a>
+    <a href="master.html"><i class="fas fa-file-alt"></i> Master2000</a>
+    <a href="institucion.html"><i class="fas fa-school"></i> Institución</a>
+    <a href="destacados.html"><i class="fas fa-star"></i> Destacados</a>
+  </div>
+
+  <div class="content" id="main-content">
+    <div class="header">
+      <div class="title" onclick="window.location.href='home.html'">EduAlerta</div>
+      <img src="../assets/bocina.png" alt="EA">
+      
+      <!-- ✅ BOTÓN CERRAR SESIÓN (mismo estilo que otras páginas) -->
+      <button class="logout-btn" onclick="cerrarSesion()">Cerrar sesión</button>
+      
+      <!-- ✅ ICONO QUIÉNES SOMOS -->
+      <i class="fas fa-users icono-personas" onclick="window.location.href='equipos.html'" title="Quiénes somos"></i>
+    </div>
+
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Buscar..." oninput="handleSearch()" onfocus="handleSearch()">
+      <i class="fas fa-search" onclick="handleSearch()"></i>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+
+    <div class="cards-container" id="notices-container">
+      <!-- Las tarjetas de avisos se cargan aquí dinámicamente -->
+    </div>
+  </div>
+
+  <!-- ⭐ MODAL PARA VER ANUNCIO COMPLETO -->
+  <div class="modal-overlay" id="notice-modal" onclick="closeModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()">
+        <i class="fas fa-times"></i>
+      </button>
+      <h2 id="modal-title" style="color:#151669; margin:0 0 12px 0;">Título</h2>
+      <hr style="margin:12px 0; border:none; border-top:2px solid #ddd;">
+      <p id="modal-content" style="color:#333; line-height:1.6; white-space:pre-wrap;">Contenido...</p>
+    </div>
+  </div>
+
+  <script src="../js/home.js"></script>
+  
+  <!-- Script adicional para el menú -->
+  <script>
+    // Control del sidebar
+    function toggleMenu() {
+      const sidebar = document.getElementById('sidebar');
+      if (sidebar) {
+        sidebar.classList.toggle('active');
+      }
+    }
+
+    function closeSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      if (sidebar) {
+        sidebar.classList.remove('active');
+      }
+    }
+
+    // ✅ FUNCIÓN CERRAR SESIÓN
+    function cerrarSesion() {
+      localStorage.removeItem('edualerta_user_data');
+      window.location.href = 'index.html';
+    }
+
+    // ✅ Verificar rol para mostrar/ocultar "Agregar aviso" - MEJORADO
+    window.addEventListener('DOMContentLoaded', function() {
+      const userData = JSON.parse(localStorage.getItem('edualerta_user_data') || '{}');
+      const addItem = document.getElementById('addNoticeItem');
+      
+      if (addItem && userData.role !== 'Personal de la Institución') {
+        addItem.classList.add('hidden');
+      }
+    });
+  </script>
+</body>
+</html>

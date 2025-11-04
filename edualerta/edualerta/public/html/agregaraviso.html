@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>EduAlerta - Agregar Aviso</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+ <link rel="stylesheet" href="../css/agregaraviso.css">
+</head>
+<body>
+  <!-- BOTÓN MENÚ HAMBURGUESA -->
+  <button class="menu-btn" id="menu-btn" aria-label="Abrir menú" title="Menú" onclick="toggleMenu()">
+    <i class="fas fa-bars"></i>
+  </button>
+
+  <!-- MENÚ LATERAL -->
+  <div class="sidebar" id="sidebar">
+    <a href="home.html" onclick="closeSidebar()"><i class="fas fa-home"></i> Volver al inicio</a>
+    <a href="agregaraviso.html" id="addNoticeItem"><i class="fas fa-plus"></i> Agregar aviso</a>
+    <a href="profile.html" onclick="closeSidebar()"><i class="fas fa-user-circle"></i> Mi perfil</a>
+    <a href="configuracion.html" onclick="closeSidebar()"><i class="fas fa-cog"></i> Configuración</a>
+    <a href="aulas.html" onclick="closeSidebar()"><i class="fas fa-chalkboard-teacher"></i> Aulas</a>
+    <a href="master.html" onclick="closeSidebar()"><i class="fas fa-file-alt"></i> Master</a>
+    <a href="institucion.html" onclick="closeSidebar()"><i class="fas fa-school"></i> Institución</a>
+    <a href="destacados.html" onclick="closeSidebar()"><i class="fas fa-star"></i> Destacados</a>
+  </div>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <div id="agregar-anuncio-page">
+    <div class="header">
+      <div class="title" onclick="window.location.href='home.html'">EduAlerta</div>
+      <img src="../assets/bocina.png" alt="EA">
+      <i class="fas fa-users icono-personas" onclick="window.location.href='equipos.html'"></i>
+    </div>
+
+    <div class="add-container">
+      <!-- COLUMNA IZQUIERDA -->
+      <div class="add-left">
+        <div class="add-label">Escribe tu anuncio</div>
+        
+        <!-- ⭐ ESTRUCTURA INTEGRADA: TÍTULO + LÍNEA + CONTENIDO -->
+        <div class="anuncio-box">
+          <input
+            type="text"
+            class="anuncio-title-inline"
+            id="anuncio-title"
+            placeholder="Título"
+            maxlength="100"
+          />
+          <hr class="title-divider">
+          <textarea
+            class="anuncio-content-inline"
+            id="anuncio-text"
+            placeholder="Escribe el contenido del anuncio aquí..."
+          ></textarea>
+        </div>
+
+               <div class="anuncio-controls">
+          <div style="position:relative;">
+            <div class="select-target" id="target-selector">
+              <span id="target-label">Seleccionar destinatario(s)</span>
+            </div>
+            <div class="target-menu" id="target-menu">
+              <!-- ⭐ OPCIÓN DE TODA LA INSTITUCIÓN -->
+              <div class="target-item-single" data-val="Toda la Institución">
+                <i class="fas fa-building"></i> Toda la Institución
+              </div>
+              <hr style="margin: 8px 0; border: none; border-top: 1px solid #ccc;">
+              <!-- ⭐ GRUPOS CON CHECKBOXES -->
+              <label class="target-checkbox-item">
+                <input type="checkbox" class="group-checkbox" value="6-A"> 6-A
+              </label>
+              <label class="target-checkbox-item">
+                <input type="checkbox" class="group-checkbox" value="6-B"> 6-B
+              </label>
+              <label class="target-checkbox-item">
+                <input type="checkbox" class="group-checkbox" value="6-C"> 6-C
+              </label>
+              <label class="target-checkbox-item">
+                <input type="checkbox" class="group-checkbox" value="7-A"> 7-A
+              </label>
+              <label class="target-checkbox-item">
+                <input type="checkbox" class="group-checkbox" value="7-B"> 7-B
+              </label>
+              <label class="target-checkbox-item">
+                <input type="checkbox" class="group-checkbox" value="8-A"> 8-A
+              </label>
+              <label class="target-checkbox-item">
+                <input type="checkbox" class="group-checkbox" value="8-B"> 8-B
+              </label>
+              <label class="target-checkbox-item">
+                <input type="checkbox" class="group-checkbox" value="9-A"> 9-A
+              </label>
+              <label class="target-checkbox-item">
+                <input type="checkbox" class="group-checkbox" value="9-B"> 9-B
+              </label>
+              <label class="target-checkbox-item">
+                <input type="checkbox" class="group-checkbox" value="10-A"> 10-A
+              </label>
+              <label class="target-checkbox-item">
+                <input type="checkbox" class="group-checkbox" value="10-B"> 10-B
+              </label>
+              <label class="target-checkbox-item">
+                <input type="checkbox" class="group-checkbox" value="11-A"> 11-A
+              </label>
+              <label class="target-checkbox-item">
+                <input type="checkbox" class="group-checkbox" value="11-B"> 11-B
+              </label>
+              <hr style="margin: 8px 0; border: none; border-top: 1px solid #ccc;">
+              <button class="confirm-selection-btn" id="confirm-selection">Confirmar selección</button>
+            </div>
+          </div>
+
+          <button class="btn-publish" id="publish-btn">
+            Publicar anuncio
+          </button>
+        </div>
+      <!-- COLUMNA DERECHA -->
+      <div class="add-right">
+        <div class="preview-title">Vista previa</div>
+        <div class="preview-card">
+          <h3 id="previewTitle" style="color:#151669; margin:0 0 8px 0;">Título del anuncio...</h3>
+          <hr style="margin:8px 0; border:none; border-top:1px solid #ddd;">
+          <p id="previewText">Contenido del anuncio...</p>
+          <hr style="margin:8px 0; border:none; border-top:1px solid #ddd;">
+          <small id="previewTarget">Destino: —</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OVERLAY DE PUBLICACIÓN -->
+  <div class="publish-overlay" id="publish-overlay" aria-hidden="true">
+    <div class="publish-box">
+      <i class="fas fa-check-circle"></i>
+      <p>¡Anuncio publicado con éxito!</p>
+    </div>
+  </div>
+
+  <script src="../js/agregaraviso.js"></script>
+</body>
+</html>

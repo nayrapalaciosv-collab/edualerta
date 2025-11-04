@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>EduAlerta - Configuración</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/configuracion.css">
+</head>
+<body>
+  <script>
+    // Verificar sesión
+    if (!localStorage.getItem('edualerta_user_data')) {
+      window.location.href = 'index.html';
+    }
+  </script>
+
+  <!-- BOTÓN MENÚ HAMBURGUESA -->
+  <button class="menu-btn" id="menu-btn" aria-label="Abrir menú" title="Menú" onclick="toggleMenu()">
+    <i class="fas fa-bars"></i>
+  </button>
+
+  <!-- MENÚ LATERAL -->
+  <div class="sidebar" id="sidebar">
+    <a href="home.html" onclick="closeSidebar()"><i class="fas fa-home"></i> Volver al inicio</a>
+   <a href="agregaraviso.html" id="addNoticeItem"><i class="fas fa-plus"></i> Agregar aviso</a>
+    <a href="profile.html"><i class="fas fa-user-circle"></i> Mi perfil</a>
+    <a href="configuracion.html"><i class="fas fa-cog"></i> Configuración</a>
+    <a href="aulas.html"><i class="fas fa-chalkboard-teacher"></i> Aulas</a>
+    <a href="master.html"><i class="fas fa-file-alt"></i> Master2000</a>
+    <a href="institucion.html"><i class="fas fa-school"></i> Institución</a>
+    <a href="destacados.html"><i class="fas fa-star"></i> Destacados</a>
+  </div>
+
+  <div class="configuracion-page" id="configuracion-page">
+    <div class="header">
+      <div class="title">EduAlerta</div>
+      <img src="../assets/bocina.png" alt="EA" width="40">
+      <button class="logout-btn" onclick="confirmarCerrarSesion()">Cerrar sesión</button>
+    </div>
+
+    <div style="text-align:center;">
+      <i class="fas fa-cog big-icon"></i>
+      <h2>Configuración</h2>
+
+      <button class="configuracion-primary" onclick="window.location.href='cambiarperfil.html'">
+        <i class="fas fa-user" style="margin-right:10px"></i> Cambiar de perfil
+      </button>
+
+      <div class="config-grid">
+        <button class="config-small" onclick="window.location.href='notificaciones.html'">
+          <i class="fas fa-sliders-h"></i> Control de notificaciones
+        </button>
+        <button class="config-small" onclick="window.location.href='terminos.html'">
+          <i class="fas fa-file-contract"></i> Términos y condiciones
+        </button>
+      </div>
+
+      <div style="display:flex; justify-content:center; margin-top:20px;">
+        <button class="config-small" style="max-width:380px; width:75%;" onclick="openChangePasswordModal()">
+          <i class="fas fa-lock"></i> Cambiar contraseña
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal para cambiar contraseña DIRECTO -->
+  <div class="modal-overlay" id="changePasswordModal">
+    <div class="modal-content">
+      <h3>Cambiar Contraseña</h3>
+      <input type="password" id="current-password" placeholder="Contraseña actual" style="width:100%;padding:12px;margin:10px 0;border:2px solid #dcdcff;border-radius:8px;font-size:16px;box-sizing:border-box;">
+      <input type="password" id="new-password" placeholder="Nueva contraseña" style="width:100%;padding:12px;margin:10px 0;border:2px solid #dcdcff;border-radius:8px;font-size:16px;box-sizing:border-box;">
+      <input type="password" id="confirm-password" placeholder="Confirmar nueva contraseña" style="width:100%;padding:12px;margin:10px 0;border:2px solid #dcdcff;border-radius:8px;font-size:16px;box-sizing:border-box;">
+      <div class="modal-buttons">
+        <button class="modal-btn modal-btn-primary" onclick="saveNewPassword()">Guardar</button>
+        <button class="modal-btn modal-btn-secondary" onclick="closeChangePasswordModal()">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/configuracion.js"></script>
+  
+  <!-- Script adicional para el menú -->
+  <script>
+    // Control del sidebar
+    function toggleMenu() {
+      const sidebar = document.getElementById('sidebar');
+      if (sidebar) {
+        sidebar.classList.toggle('active');
+      }
+    }
+
+    function closeSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      if (sidebar) {
+        sidebar.classList.remove('active');
+      }
+    }
+
+    // Verificar rol para mostrar/ocultar "Agregar aviso"
+    window.addEventListener('DOMContentLoaded', function() {
+      const userData = JSON.parse(localStorage.getItem('edualerta_user_data') || '{}');
+      const addItem = document.getElementById('addNoticeItem');
+      
+      if (addItem && userData.role !== 'Personal de la Institución') {
+        addItem.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>EduAlerta - Equipo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f4f4f4;
+    }
+
+    .team-pyramid-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: calc(100vh - 150px);
+      padding: 40px 20px;
+      gap: 50px;
+    }
+
+    .team-row {
+      display: flex;
+      gap: 100px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .team-card {
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .team-card:hover {
+      transform: scale(1.05);
+    }
+
+    .team-card img {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      border: 8px solid #151669;
+      box-shadow: 0 10px 30px rgba(21, 22, 105, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .team-card:hover img {
+      box-shadow: 0 15px 40px rgba(21, 22, 105, 0.5);
+      border-color: #0f0f55;
+    }
+
+    .team-card-name {
+      margin-top: 18px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #151669;
+    }
+
+    .team-card-role {
+      font-size: 16px;
+      color: #666;
+      margin-top: 5px;
+    }
+
+    .team-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 3000;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .team-modal.active {
+      display: flex;
+    }
+
+    .team-modal-content {
+      background: white;
+      border-radius: 20px;
+      max-width: 700px;
+      width: 100%;
+      padding: 40px;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .team-modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 50px;
+      height: 50px;
+      background: #151669;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      font-size: 24px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    .team-modal-close:hover {
+      background: #0f0f55;
+      transform: rotate(90deg);
+    }
+
+    .team-modal-img {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      border: 8px solid #151669;
+      display: block;
+      margin: 0 auto 30px;
+    }
+
+    .team-modal-name {
+      font-size: 32px;
+      font-weight: 700;
+      color: #151669;
+      text-align: center;
+      margin-bottom: 12px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      letter-spacing: -0.5px;
+    }
+
+    .team-modal-role {
+      font-size: 22px;
+      color: #555;
+      text-align: center;
+      margin-bottom: 30px;
+      font-weight: 600;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .team-modal-description {
+      font-size: 19px;
+      line-height: 1.9;
+      color: #2d2d2d;
+      text-align: justify;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-weight: 400;
+    }
+
+    @media (max-width: 920px) {
+      .team-row {
+        flex-direction: column;
+        gap: 40px;
+      }
+
+      .team-card img {
+        width: 160px;
+        height: 160px;
+      }
+
+      .team-pyramid-container {
+        gap: 40px;
+      }
+
+      .team-modal-content {
+        padding: 30px 20px;
+      }
+
+      .team-modal-img {
+        width: 140px;
+        height: 140px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <script>
+    // Verificar sesión
+    if (!localStorage.getItem('edualerta_user_data')) {
+      window.location.href = 'index.html';
+    }
+  </script>
+
+  <!-- BOTÓN MENÚ HAMBURGUESA -->
+  <button class="menu-btn" id="menu-btn" aria-label="Abrir menú" title="Menú" onclick="toggleMenu()">
+    <i class="fas fa-bars"></i>
+  </button>
+
+  <!-- MENÚ LATERAL -->
+  <div class="sidebar" id="sidebar">
+    <a href="home.html" onclick="closeSidebar()"><i class="fas fa-home"></i> Volver al inicio</a>
+    <a href="agregaraviso.html" id="addNoticeItem"><i class="fas fa-plus"></i> Agregar aviso</a>
+    <a href="profile.html"><i class="fas fa-user-circle"></i> Mi perfil</a>
+    <a href="configuracion.html"><i class="fas fa-cog"></i> Configuración</a>
+    <a href="aulas.html"><i class="fas fa-chalkboard-teacher"></i> Aulas</a>
+    <a href="master.html"><i class="fas fa-file-alt"></i> Master2000</a>
+    <a href="institucion.html"><i class="fas fa-school"></i> Institución</a>
+    <a href="destacados.html"><i class="fas fa-star"></i> Destacados</a>
+  </div>
+
+  <div class="blank-page">
+    <div class="header">
+      <div class="title" onclick="window.location.href='home.html'">EduAlerta</div>
+      <img src="../assets/bocina.png" alt="EA">
+      <button class="logout-btn" onclick="confirmarCerrarSesion()">Cerrar sesión</button>
+    </div>
+
+    <div class="team-pyramid-container">
+      <div class="team-row">
+        <div class="team-card" onclick="openTeamModal('nayra')">
+          <img src="https://i.ibb.co/mFFDqQMK/nayra.png" alt="Nayra">
+          <div class="team-card-name">Nayra Mariana Palacios Valencia</div>
+          <div class="team-card-role">Líder Analítica</div>
+        </div>
+
+        <div class="team-card" onclick="openTeamModal('sara')">
+          <img src="https://i.ibb.co/whH9CCzn/saraa.png" alt="Sara">
+          <div class="team-card-name">Sara Acosta Noreña</div>
+          <div class="team-card-role">Diseñadora Gráfica</div>
+        </div>
+      </div>
+
+      <div class="team-row">
+        <div class="team-card" onclick="openTeamModal('estefany')">
+          <img src="https://i.ibb.co/V0rhT65z/estefany.png" alt="Estefany">
+          <div class="team-card-name">Estefany Pineda Atehortua</div>
+          <div class="team-card-role">Programadora</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DEL EQUIPO -->
+  <div class="team-modal" id="team-modal">
+    <div class="team-modal-content">
+      <button class="team-modal-close" onclick="closeTeamModal()">
+        <i class="fas fa-times"></i>
+      </button>
+      <img id="modal-img" class="team-modal-img" src="" alt="">
+      <h2 id="modal-name" class="team-modal-name"></h2>
+      <p id="modal-role" class="team-modal-role"></p>
+      <p id="modal-description" class="team-modal-description"></p>
+    </div>
+  </div>
+
+  <script>
+    const teamData = {
+      nayra: {
+        img: 'https://i.ibb.co/mFFDqQMK/nayra.png',
+        name: 'Nayra Mariana Palacios Valencia',
+        role: 'Líder Analítica',
+        description: 'Soy Nayra Mariana Palacios Valencia, tengo 17 años y soy la líder analítica de este proyecto, mi función es organizar la información, revisar los datos y asegurar que todo tenga sentido para que el trabajo quede claro y bien hecho.'
+      },
+      sara: {
+        img: 'https://i.ibb.co/whH9CCzn/saraa.png',
+        name: 'Sara Acosta Noreña',
+        role: 'Diseñadora Gráfica',
+        description: 'Soy Sara Acosta Noreña, tengo 16 años y soy la diseñadora gráfica de este proyecto, mi función es crear las imágenes, logos y todos los detalles visuales para que nuestro trabajo se vea atractivo, claro y profesional.'
+      },
+      estefany: {
+        img: 'https://i.ibb.co/V0rhT65z/estefany.png',
+        name: 'Estefany Pineda Atehortua',
+        role: 'Programadora',
+        description: 'Soy Estefany Pineda Atehortúa, tengo 17 años y soy la programadora de este proyecto, mi función es escribir el código, hacer que la página funcione y que cada parte trabaje correctamente.'
+      }
+    };
+
+    // Control del sidebar
+    function toggleMenu() {
+      const sidebar = document.getElementById('sidebar');
+      if (sidebar) {
+        sidebar.classList.toggle('active');
+      }
+    }
+
+    function closeSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      if (sidebar) {
+        sidebar.classList.remove('active');
+      }
+    }
+
+    // Cerrar sesión
+    function confirmarCerrarSesion() {
+      if (confirm('¿Deseas cerrar sesión?')) {
+        localStorage.removeItem('edualerta_user_data');
+        window.location.href = 'index.html';
+      }
+    }
+
+    function openTeamModal(member) {
+      const data = teamData[member];
+      if (!data) return;
+
+      document.getElementById('modal-img').src = data.img;
+      document.getElementById('modal-name').textContent = data.name;
+      document.getElementById('modal-role').textContent = data.role;
+      document.getElementById('modal-description').textContent = data.description;
+
+      const modal = document.getElementById('team-modal');
+      modal.classList.add('active');
+    }
+
+    function closeTeamModal() {
+      const modal = document.getElementById('team-modal');
+      modal.classList.remove('active');
+    }
+
+    // Cerrar modal al hacer clic fuera
+    document.addEventListener('click', function(e) {
+      const modal = document.getElementById('team-modal');
+      if (e.target === modal) {
+        closeTeamModal();
+      }
+    });
+
+    // Verificar rol para mostrar/ocultar "Agregar aviso"
+    window.addEventListener('DOMContentLoaded', function() {
+      const userData = JSON.parse(localStorage.getItem('edualerta_user_data') || '{}');
+      const addItem = document.getElementById('addNoticeItem');
+      
+      if (addItem && userData.role !== 'Personal de la Institución') {
+        addItem.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>EduAlerta - Bienvenida</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <div class="splash-screen" id="splash">
+    <div class="top-buttons">
+      <button class="btn-login" onclick="window.location.href='login.html'">Iniciar Sesión</button>
+      <button class="btn-register" onclick="window.location.href='register.html'">Regístrate</button>
+    </div>
+    <img src="../assets/ea.png" alt="Bienvenida">
+    <h1 class="splash-title">EduAlerta</h1>
+  </div>
+
+  <script>
+    // Si hay sesión activa, redirigir a home
+    const userData = localStorage.getItem('edualerta_user_data');
+    if (userData) {
+      window.location.href = 'home.html';
+    }
+  </script>
+</body>
+</html>

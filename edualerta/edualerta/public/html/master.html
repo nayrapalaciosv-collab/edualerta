@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>EduAlerta - Master</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/master.css">
+</head>
+<body>
+  <script>
+    if (!localStorage.getItem('edualerta_user_data')) {
+      window.location.href = 'index.html';
+    }
+  </script>
+
+  <!-- BOTÓN MENÚ HAMBURGUESA -->
+  <button class="menu-btn" id="menu-btn" aria-label="Abrir menú" title="Menú" onclick="toggleMenu()">
+    <i class="fas fa-bars"></i>
+  </button>
+
+  <!-- MENÚ LATERAL -->
+  <div class="sidebar" id="sidebar">
+    <a href="home.html" onclick="closeSidebar()"><i class="fas fa-home"></i> Volver al inicio</a>
+    <a href="agregaraviso.html" id="addNoticeItem"><i class="fas fa-plus"></i> Agregar aviso</a>
+    <a href="profile.html"><i class="fas fa-user-circle"></i> Mi perfil</a>
+    <a href="configuracion.html"><i class="fas fa-cog"></i> Configuración</a>
+    <a href="aulas.html"><i class="fas fa-chalkboard-teacher"></i> Aulas</a>
+    <a href="master.html"><i class="fas fa-file-alt"></i> Master</a>
+    <a href="institucion.html"><i class="fas fa-school"></i> Institución</a>
+    <a href="destacados.html"><i class="fas fa-star"></i> Destacados</a>
+  </div>
+
+  <div id="master2000-page">
+    <div class="header">
+      <div class="title">EduAlerta</div>
+      <img src="../assets/bocina.png" alt="EA">
+      <button class="logout-btn" onclick="cerrarSesion()">Cerrar sesión</button>
+    </div>
+
+    <div class="content-container">
+      <div class="master-card">
+        <br>
+        <!-- ✅ ELIMINADO el style inline para que use el CSS -->
+        <img src="../assets/iconos/master2000.jpeg" alt="Master2000" class="master-logo">
+        <h1 class="master-title">¡Ingresa aquí al Master2000!</h1>
+        <h3 class="master-subtitle">Accede al sistema académico Master2000 para ver notas, horarios y más.</h3>
+        <div class="master-buttons">
+          <button class="btn-primary" onclick="window.open('https://www.master2000.net/web/','_blank')">Ir a Master2000</button>
+          <button class="btn-secondary" onclick="window.location.href='home.html'">Volver</button>
+        </div>
+      </div>
+
+      <div class="instructions-card">
+        <h2 class="instructions-header">Cómo ingresar</h2>
+        <div class="instructions-content">
+          <br>
+          <h3>1. Haz clic en el botón azul que dice "Master2000".</h3>
+          <h3>2. Luego vas a seleccionar que tipo de usuario eres, ejemplo: Estudiante, docente, padre de familia, etc.</h3>
+          <h3>3. Posteriormente vas a ingresar tu usuario y tu contraseña.</h3>
+          <h3>4. Ya puedes disfrutar de las diversas herramientas que te ofrece el Master2000.</h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-logo">
+      <img src="../assets/bocina.png" alt="EA">
+    </div>
+  </div>
+
+  <script>
+    function cerrarSesion() {
+      localStorage.removeItem('edualerta_user_data');
+      window.location.href = 'index.html';
+    }
+
+    // Control del sidebar
+    function toggleMenu() {
+      const sidebar = document.getElementById('sidebar');
+      if (sidebar) {
+        sidebar.classList.toggle('active');
+      }
+    }
+
+    function closeSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      if (sidebar) {
+        sidebar.classList.remove('active');
+      }
+    }
+
+    // Verificar rol para mostrar/ocultar "Agregar aviso"
+    window.addEventListener('DOMContentLoaded', function() {
+      const userData = JSON.parse(localStorage.getItem('edualerta_user_data') || '{}');
+      const addItem = document.getElementById('addNoticeItem');
+      
+      if (addItem && userData.role !== 'Personal de la Institución') {
+        addItem.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>

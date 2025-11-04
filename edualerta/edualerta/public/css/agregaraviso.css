@@ -1,0 +1,398 @@
+body { 
+  margin: 0; 
+  font-family: 'Segoe UI', sans-serif; 
+  background-color: #f4f4f4; 
+}
+
+.header {
+  background-color: #151669; 
+  height: 100px;
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  gap: 20px;
+  box-shadow: 0 2px 15px rgba(0,0,0,0.2);
+  position: relative;
+}
+
+.header img { 
+  height: 60px; 
+}
+
+.title { 
+  color: white; 
+  font-size: 80px; 
+  font-weight: bold; 
+  cursor: pointer; 
+}
+
+.icono-personas {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.icono-personas:hover {
+  transform: scale(1.1);
+}
+
+/* ========== ESTILOS DEL MENÚ HAMBURGUESA ========== */
+.menu-btn {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  font-size: 28px;
+  background: #151669;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  z-index: 1100;
+  display: block;
+  transition: background 0.3s ease;
+}
+
+.menu-btn:hover {
+  background: #0f0f55;
+}
+
+/* ========== ESTILOS DEL SIDEBAR ========== */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 300px;
+  height: 100%;
+  background: #d9d9d9;
+  transform: translateX(-100%);
+  transition: transform 0.28s ease;
+  z-index: 1000;
+  padding-top: 100px;
+  box-shadow: 3px 0 6px rgba(0, 0, 0, 0.1);
+  overflow-y: auto;
+}
+
+.sidebar.active {
+  transform: translateX(0);
+}
+
+.sidebar a {
+  display: flex;
+  align-items: center;
+  padding: 25px 35px;
+  color: #2d2e72;
+  font-size: 28px;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px solid #bcbcbc;
+}
+
+.sidebar a:hover {
+  background: #c0c0c0;
+}
+
+.sidebar a i {
+  font-size: 20px;
+  color: #151669;
+  margin-right: 12px;
+}
+/* ========== FIN ESTILOS MENÚ ========== */
+
+#agregar-anuncio-page {
+  display: block;
+  padding-bottom: 60px;
+  min-height: calc(100vh - 100px);
+  background: #f4f4f4;
+}
+
+.add-container {
+  max-width: 980px;
+  margin: 26px auto;
+  display: flex;
+  gap: 28px;
+  align-items: flex-start;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+.add-left {
+  flex: 1 1 600px;
+  background: white;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+.add-right {
+  width: 320px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  min-height: 160px;
+}
+.add-label { 
+  font-weight: 700; 
+  color: #151669; 
+  margin-bottom: 10px; 
+  font-size: 18px; 
+}
+
+/* ⭐ CAJA INTEGRADA: TÍTULO + LÍNEA + CONTENIDO */
+.anuncio-box {
+  width: 100%;
+  border-radius: 12px;
+  border: 3px solid #dcdcff;
+  background: white;
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+.anuncio-title-inline {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 18px;
+  font-weight: 700;
+  color: #151669;
+  padding: 8px 0;
+  box-sizing: border-box;
+  background: transparent;
+}
+
+.anuncio-title-inline::placeholder {
+  color: #999;
+  font-weight: 600;
+}
+
+.title-divider {
+  margin: 8px 0;
+  border: none;
+  border-top: 2px solid #ddd;
+}
+
+.anuncio-content-inline {
+  width: 100%;
+  min-height: 140px;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  color: #333;
+  resize: vertical;
+  box-sizing: border-box;
+  background: transparent;
+  padding: 0;
+  font-family: inherit;
+}
+
+.anuncio-content-inline::placeholder {
+  color: #999;
+}
+
+.anuncio-textarea {
+  width: 100%;
+  min-height: 160px;
+  border-radius: 12px;
+  border: 3px solid #dcdcff;
+  padding: 12px;
+  font-size: 15px;
+  resize: vertical;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.anuncio-controls { 
+  display: flex; 
+  gap: 12px; 
+  align-items: center; 
+  margin-top: 12px; 
+  flex-wrap: wrap; 
+}
+
+.select-target {
+  position: relative;
+  border-radius: 12px;
+  padding: 10px 14px;
+  border: 3px solid #dcdcff;
+  background: #fff;
+  cursor: pointer;
+  font-weight: 700;
+  color: #151669;
+  min-width: 200px;
+}
+
+.target-menu {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 8px);
+  width: 100%;
+  background: #e4e4f5;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  display: none;
+  z-index: 3000;
+  overflow: hidden;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.target-item { 
+  padding: 12px 14px; 
+  font-weight: 700; 
+  color: #0f0f66; 
+  cursor: pointer; 
+}
+
+.target-item:hover { 
+  background: #a0a0d4; 
+}
+
+.selected-pill {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: #e9e0ff;
+  color: #2e1e66;
+  font-weight: 700;
+  border: 2px solid #d3c4ff;
+  margin-top: 12px;
+}
+
+.btn-publish {
+  background: #151669;
+  color: #fff;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-weight: 900;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.btn-publish[disabled] { 
+  opacity: 0.5; 
+  cursor: not-allowed; 
+}
+
+.publish-overlay {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 5000;
+  background: rgba(0,0,0,0.35);
+}
+
+.publish-box {
+  background: white;
+  border-radius: 14px;
+  padding: 24px 30px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  max-width: 380px;
+}
+
+.publish-box i { 
+  font-size: 48px; 
+  color: #2ecc71; 
+}
+
+.publish-box p { 
+  font-size: 18px; 
+  color: #333; 
+  font-weight: 700; 
+}
+
+.preview-title { 
+  font-weight: 900; 
+  color: #151669; 
+  margin-bottom: 8px; 
+}
+
+.preview-card {
+  background: #f9f8ff;
+  border-radius: 10px;
+  border: 2px solid #e6e2ff;
+  padding: 12px;
+  font-size: 14px;
+  color: #333;
+}
+
+@media (max-width: 900px) {
+  .title {
+    font-size: 48px;
+  }
+  .sidebar {
+    width: 260px;
+  }
+  .add-container {
+    flex-direction: column;
+  }
+  .add-right {
+    width: 100%;
+  }
+}
+/* ⭐ ESTILOS PARA SELECCIÓN MÚLTIPLE */
+.target-item-single {
+  padding: 12px 14px;
+  font-weight: 700;
+  color: #0f0f66;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.target-item-single:hover {
+  background: #a0a0d4;
+}
+
+.target-checkbox-item {
+  display: flex;
+  align-items: center;
+  padding: 10px 14px;
+  font-weight: 600;
+  color: #0f0f66;
+  cursor: pointer;
+  gap: 10px;
+  transition: background 0.2s;
+}
+
+.target-checkbox-item:hover {
+  background: #d0d0e8;
+}
+
+.target-checkbox-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: #151669;
+}
+
+.confirm-selection-btn {
+  width: 100%;
+  background: #151669;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.confirm-selection-btn:hover {
+  background: #0f0f55;
+}

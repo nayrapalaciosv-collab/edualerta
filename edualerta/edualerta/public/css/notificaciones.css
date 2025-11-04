@@ -1,0 +1,142 @@
+.notificaciones-page {
+  display: none;
+  padding: 60px 20px;
+  text-align: center;
+  min-height: 100vh;
+  background: #f4f4f4;
+}
+
+.notificaciones-page .big-icon {
+  font-size: 120px;
+  color: #151669;
+  margin-top: 50px;
+}
+
+.notificaciones-page h2 {
+  font-size: 28px;
+  color: #666;
+  margin: 20px 0;
+}
+
+.notificaciones-page h3 {
+  font-size: 24px;
+  color: #555;
+  margin: 40px 0 30px 0;
+  font-weight: bold;
+}
+
+.notif-buttons {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  align-items: center;
+  margin: 40px auto;
+  max-width: 500px;
+}
+
+.notif-btn {
+  background: #d9d9d9;
+  border: 3px solid #151669;
+  border-radius: 30px;
+  color: #555;
+  font-size: 22px;
+  font-weight: bold;
+  padding: 18px 40px;
+  cursor: pointer;
+  min-width: 120px;
+  transition: all 0.3s ease;
+}
+
+.notif-btn:hover {
+  background: #c0c0c0;
+}
+
+.notif-btn.active {
+  background: #b0b0b0;
+}
+
+.back-btn {
+  background: #d9d9d9;
+  border: 3px solid #151669;
+  border-radius: 30px;
+  color: #555;
+  font-size: 20px;
+  font-weight: bold;
+  padding: 14px 30px;
+  cursor: pointer;
+  margin-top: 60px;
+  display: inline-block;
+  transition: background 0.3s ease;
+}
+
+.back-btn:hover {
+  background: #c0c0c0;
+}
+
+.toast-notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: white;
+  border-left: 5px solid #2ecc71;
+  border-radius: 8px;
+  padding: 20px 25px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  display: none;
+  align-items: center;
+  gap: 15px;
+  z-index: 9999;
+  min-width: 300px;
+  animation: toastSlideIn 0.4s ease-out;
+}
+
+.toast-notification.show {
+  display: flex;
+}
+
+.toast-notification.error {
+  border-left-color: #e74c3c;
+}
+
+.toast-notification.warning {
+  border-left-color: #f39c12;
+}
+
+.toast-notification i {
+  font-size: 24px;
+  color: #2ecc71;
+}
+
+.toast-notification.error i {
+  color: #e74c3c;
+}
+
+.toast-notification.warning i {
+  color: #f39c12;
+}
+
+.toast-notification .toast-content {
+  flex: 1;
+}
+
+.toast-notification .toast-title {
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+.toast-notification .toast-message {
+  color: #666;
+  font-size: 14px;
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

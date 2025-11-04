@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>EduAlerta - Notificaciones</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/configuracion.css">
+</head>
+<body>
+  <div id="notificaciones-page" class="notificaciones-page">
+    <i class="fas fa-bell big-icon"></i>
+    <h2>Control de notificaciones</h2>
+
+    <h3>¿Deseas Recibir las notificaciones?</h3>
+
+    <div class="notif-buttons">
+      <button class="notif-btn" id="btn-notif-si" onclick="setNotificaciones(true)">
+        SI­
+      </button>
+      <button class="notif-btn" id="btn-notif-no" onclick="setNotificaciones(false)">
+        NO
+      </button>
+    </div>
+
+    <button class="back-btn" onclick="window.location.href='configuracion.html'">Volver</button>
+  </div>
+
+  <!-- Toast de confirmaciÃ³n -->
+  <div id="toast-notification" class="toast-notification">
+    <i class="fas fa-check-circle"></i>
+    <div class="toast-content">
+      <div class="toast-title" id="toast-title">Ã‰xito</div>
+      <div class="toast-message" id="toast-message">Cambios guardados correctamente</div>
+    </div>
+  </div>
+
+  <script src="../js/configuracion.js"></script>
+</body>
+</html>

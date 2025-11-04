@@ -1,0 +1,90 @@
+.terminos-page {
+  display: none;
+  padding: 60px 20px;
+  text-align: center;
+  min-height: 100vh;
+  background: #f4f4f4;
+}
+
+.terminos-page .big-icon {
+  font-size: 120px;
+  color: #151669;
+  margin-top: 50px;
+}
+
+.terminos-page h2 {
+  font-size: 28px;
+  color: #666;
+  margin: 20px 0 40px 0;
+}
+
+.terminos-content {
+  max-width: 800px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  text-align: left;
+}
+
+.terminos-preview {
+  font-size: 18px;
+  line-height: 1.8;
+  color: #444;
+  margin-bottom: 15px;
+}
+
+.terminos-expandir {
+  color: #151669;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline;
+  transition: opacity 0.3s ease;
+}
+
+.terminos-expandir:hover {
+  opacity: 0.8;
+  text-decoration: underline;
+}
+
+.terminos-full {
+  display: none;
+  font-size: 18px;
+  line-height: 1.8;
+  color: #444;
+  margin-top: 20px;
+  max-height: 500px;
+  overflow-y: auto;
+  padding-right: 10px;
+}
+
+.terminos-full.visible {
+  display: block;
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.page-transition {
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
